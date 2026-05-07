@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soyibjon Sobirjonov</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@0.379.0"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+            color: white;
+            overflow-x: hidden;
+            margin: 0;
+        }
+        
+        /* Glassmorphism Effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        /* Animated Mesh Gradient Background */
+        .bg-gradient-mesh {
+            background: radial-gradient(circle at 0% 0%, #1e3a8a 0%, transparent 50%),
+                        radial-gradient(circle at 100% 0%, #3b82f6 0%, transparent 50%),
+                        radial-gradient(circle at 100% 100%, #1e40af 0%, transparent 50%),
+                        radial-gradient(circle at 0% 100%, #60a5fa 0%, transparent 50%);
+            background-size: 200% 200%;
+            animation: mesh-gradient 15s ease infinite;
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+        }
+
+        @keyframes mesh-gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Animation */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Ripple Effect */
+        .ripple-effect {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        /* Entrance Animation */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-6">
+    <!-- Background Elements -->
+    <div class="bg-gradient-mesh"></div>
+    <div id="particles-container" class="fixed inset-0 pointer-events-none"></div>
+
+    <!-- Main Card Container -->
+    <main class="w-full max-w-md flex flex-col gap-8 z-10 fade-in-up">
+        
+        <!-- Header Section -->
+        <section class="flex flex-col items-center text-center relative pt-12">
+            <!-- Glow behind profile -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-32 bg-blue-500/20 blur-3xl rounded-full -z-10"></div>
+            
+            <div class="relative mb-6">
+                <div class="absolute inset-0 bg-blue-400 blur-2xl opacity-40 rounded-full animate-pulse"></div>
+                <div class="w-32 h-32 rounded-full border-4 border-white/30 p-1 floating relative z-10 overflow-hidden">
+                    <img src="profil.jpg" alt="Soyibjon Sobirjonov" class="w-full h-full object-cover rounded-full">
+                </div>
+            </div>
+
+            <h1 class="text-4xl font-bold tracking-tight mb-2 bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-200">
+                Soyibjon Sobirjonov
+            </h1>
+            <p class="text-blue-200/80 font-medium text-sm md:text-base">
+                Engineer • Python Developer • AI Enthusiast
+            </p>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="flex flex-col gap-4">
+            <div onclick="window.open('https://soyibjon.netlify.app/#skills', '_blank')" class="glass p-4 rounded-[25px] flex items-center gap-4 cursor-pointer group transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(59,130,246,0.5)] ripple-btn">
+                <div class="p-3 rounded-2xl bg-blue-500/20 text-blue-400 group-hover:bg-blue-500 group-hover:text-white transition-colors duration-300">
+                    <i data-lucide="code"></i>
+                </div>
+                <span class="font-semibold text-lg">Python Development</span>
+                <i data-lucide="chevron-right" class="ml-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+            </div>
+            
+            <div onclick="window.open('https://soyibjon.netlify.app/#projects', '_blank')" class="glass p-4 rounded-[25px] flex items-center gap-4 cursor-pointer group transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(59,130,246,0.5)] ripple-btn">
+                <div class="p-3 rounded-2xl bg-blue-500/20 text-blue-400 group-hover:bg-blue-500 group-hover:text-white transition-colors duration-300">
+                    <i data-lucide="brain-circuit"></i>
+                </div>
+                <span class="font-semibold text-lg">AI & Machine Learning</span>
+                <i data-lucide="chevron-right" class="ml-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+            </div>
+            
+            <div onclick="window.open('https://soyibjon.netlify.app/#journey', '_blank')"class="glass p-4 rounded-[25px] flex items-center gap-4 cursor-pointer group transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(59,130,246,0.5)] ripple-btn">
+                <div class="p-3 rounded-2xl bg-blue-500/20 text-blue-400 group-hover:bg-blue-500 group-hover:text-white transition-colors duration-300">
+                    <i data-lucide="cpu"></i>
+                </div>
+                <span class="font-semibold text-lg">Electronics / IoT</span>
+                <i data-lucide="chevron-right" class="ml-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+            </div>
+        </section>
+
+        <!-- Social Icons Row -->
+        <section class="glass rounded-full px-6 py-3 flex justify-between items-center">
+            <a href="https://t.me/Sobirjonov_Soyibjon" target="_blank" class="p-3 rounded-full bg-[#0A66C2] text-white border border-white/20 
+transition-all duration-300 hover:scale-110 hover:shadow-[0_0_15px_rgba(10,102,194,0.7)]">
+                <i data-lucide="send"></i>
+            </a>
+            <a href="https://github.com/soyibjon1" target="_blank" class="p-3 rounded-full bg-[#0A66C2] text-white border border-white/20 
+transition-all duration-300 hover:scale-110 hover:shadow-[0_0_15px_rgba(10,102,194,0.7)]">
+                <i data-lucide="github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/soyibjon" target="_blank" class="p-3 rounded-full bg-[#0A66C2] text-white border border-white/20 
+transition-all duration-300 hover:scale-110 hover:shadow-[0_0_15px_rgba(10,102,194,0.7)]">
+              <i data-lucide="linkedin"></i>
+            </a>
+            <a href="mailto:sobirjonovsoyibjon@yahoo.com" class="p-3 rounded-full bg-[#0A66C2] text-white border border-white/20 
+transition-all duration-300 hover:scale-110 hover:shadow-[0_0_15px_rgba(10,102,194,0.7)]">
+                <i data-lucide="mail"></i>
+            </a>
+        </section>
+
+        <!-- Action Buttons -->
+        <section class="flex flex-col gap-4">
+            <button onclick="window.open('https://soyibjon.netlify.app/', '_blank')"class="ripple-btn w-full py-4 rounded-[25px] bg-gradient-to-r from-blue-600 to-blue-400 font-bold text-lg flex items-center justify-center gap-2 shadow-lg shadow-blue-900/20 hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(59,130,246,0.4)] active:scale-[0.98] transition-all">
+                View Portfolio <i data-lucide="external-link"></i>
+            </button>
+            <!-- <button class="ripple-btn w-full py-4 rounded-[25px] glass font-bold text-lg flex items-center justify-center gap-2 hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] active:scale-[0.98] transition-all">
+                Contact Me <i data-lucide="message-circle"></i>
+            </button> -->
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-white/40 text-xs mt-4">
+            © 2026 Soyibjon Sobirjonov. All rights reserved.
+        </footer>
+    </main>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Ripple Effect Logic
+        document.querySelectorAll('.ripple-btn').forEach(button => {
+            button.addEventListener('mousedown', function(e) {
+                const circle = document.createElement('span');
+                const diameter = Math.max(this.clientWidth, this.clientHeight);
+                const radius = diameter / 2;
+
+                const rect = this.getBoundingClientRect();
+                
+                circle.style.width = circle.style.height = `${diameter}px`;
+                circle.style.left = `${e.clientX - rect.left - radius}px`;
+                circle.style.top = `${e.clientY - rect.top - radius}px`;
+                circle.classList.add('ripple-effect');
+
+                const ripple = this.getElementsByClassName('ripple-effect')[0];
+                if (ripple) ripple.remove();
+
+                this.appendChild(circle);
+            });
+        });
+
+        // Background Particles Logic
+        const container = document.getElementById('particles-container');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.opacity = Math.random() * 0.3;
+            
+            container.appendChild(particle);
+            
+            animateParticle(particle);
+        }
+
+        function animateParticle(p) {
+            const duration = 5000 + Math.random() * 5000;
+            const x = (Math.random() - 0.5) * 200;
+            const y = (Math.random() - 0.5) * 200;
+            
+            p.animate([
+                { transform: 'translate(0, 0)', opacity: p.style.opacity },
+                { transform: `translate(${x}px, ${y}px)`, opacity: Math.random() * 0.5 },
+                { transform: 'translate(0, 0)', opacity: p.style.opacity }
+            ], {
+                duration: duration,
+                iterations: Infinity,
+                easing: 'ease-in-out'
+            });
+        }
+    </script>
+</body>
+</html>
